@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Royal Haven Suites - Luxury VIP Guest System</title>
+<style>
+/* ===== GLOBAL STYLES ===== */
+* { box-sizing: border-box; margin:0; padding:0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+body { background: linear-gradient(135deg,#1e3c72,#2a5298); color:#fff; line-height:1.6; }
+a { text-decoration:none; color:inherit; }
+button { cursor:pointer; transition:0.3s; }
+
+/* ===== HEADER ===== */
+header { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:rgba(0,0,0,0.3); backdrop-filter:blur(10px); border-bottom:1px solid #ffd700; position:sticky; top:0; z-index:1000; }
+.logo { width:60px; }
+.profile-icon { width:40px; border-radius:50%; cursor:pointer; }
+
+/* ===== SIGN-IN PAGE ===== */
+.signin-container { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:linear-gradient(135deg,#1e3c72,#2a5298); }
+.signin-box { background:rgba(255,255,255,0.1); backdrop-filter:blur(15px); padding:2rem; border-radius:20px; box-shadow:0 0 20px rgba(0,0,0,0.5); max-width:400px; width:90%; }
+.signin-box h2 { text-align:center; margin-bottom:1rem; font-size:1.8rem; color:#ffd700; text-shadow:0 0 5px #d4af37; }
+.input-group { position:relative; margin:1rem 0; }
+.input-group input { width:100%; padding:0.8rem; border:none; border-radius:10px; font-size:1rem; }
+.toggle-eye { position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer; color:#ffd700; font-weight:bold; }
+
+/* ===== HERO HEADER ===== */
+.hero { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; min-height:70vh; background:linear-gradient(135deg,#1e3c72,#2a5298); backdrop-filter:blur(10px); padding:2rem; }
+.hero h1 { font-size:2.5rem; background:linear-gradient(to right,#ffd700,#d4af37); -webkit-background-clip:text; color:transparent; text-shadow:0 0 10px rgba(0,0,0,0.5); }
+.hero p { font-size:1.2rem; margin-top:0.5rem; font-style:italic; color:#ffd700; }
+
+/* ===== PROJECT OBJECTIVE ===== */
+.objective { margin:2rem auto; max-width:900px; background:rgba(255,255,255,0.1); backdrop-filter:blur(15px); padding:2rem; border-radius:20px; border:1px solid #ffd700; font-style:italic; text-align:center; }
+
+/* ===== TECHNOLOGY STACK ===== */
+.tech-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin:2rem auto; max-width:1000px; }
+.tech-card { background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); padding:1rem; border-radius:15px; text-align:center; border:1px solid #ffd700; transition:0.3s; }
+.tech-card:hover { transform:translateY(-5px); box-shadow:0 0 20px #ffd700; }
+
+/* ===== TEAM COMPOSITION ===== */
+.team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin:2rem auto; max-width:1000px; }
+.team-card { background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); padding:1.5rem; border-radius:20px; text-align:center; border:1px solid #ffd700; position:relative; overflow:hidden; transition:0.3s; }
+.team-card::after { content:""; position:absolute; top:0; left:-75%; width:50%; height:100%; background:linear-gradient(120deg,rgba(255,255,255,0.4),rgba(255,255,255,0)); transform:skewX(-25deg); transition:0.5s; }
+.team-card:hover::after { left:125%; }
+.team-card:hover { transform:translateY(-5px); box-shadow:0 0 20px #ffd700; }
+
+/* ===== DEVELOPMENT TIMELINE ===== */
+.timeline { position:relative; margin:3rem auto; max-width:600px; padding-left:40px; }
+.timeline::before { content:""; position:absolute; left:20px; top:0; width:4px; height:100%; background:linear-gradient(to bottom,#ffd700,#d4af37); }
+.timeline-item { position:relative; margin:2rem 0; padding-left:20px; }
+.timeline-item::before { content:""; position:absolute; left:-12px; top:0; width:24px; height:24px; background:#ffd700; border-radius:50%; border:2px solid #d4af37; }
+.timeline-item h4 { font-weight:bold; margin-bottom:0.5rem; }
+.timeline-item p { font-size:0.9rem; }
+
+/* ===== EVALUATION METRICS ===== */
+.metrics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin:2rem auto; max-width:1000px; }
+.metric-card { background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); padding:1rem; border-radius:15px; text-align:center; border:1px solid #ffd700; transition:0.3s; }
+.metric-card:hover { transform:translateY(-5px); box-shadow:0 0 20px #ffd700; }
+
+/* ===== HOTELS ===== */
+.hotel-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:2rem auto; max-width:1000px; }
+.hotel-card { background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); padding:1rem; border-radius:20px; border:1px solid #ffd700; text-align:center; transition:0.3s; }
+.hotel-card img { width:100%; border-radius:15px; }
+.hotel-card:hover { transform:translateY(-5px); box-shadow:0 0 20px #ffd700; }
+
+/* ===== PROFILE & PAYMENT ===== */
+.profile-container { max-width:600px; margin:2rem auto; background:rgba(255,255,255,0.1); backdrop-filter:blur(15px); padding:2rem; border-radius:20px; border:1px solid #ffd700; }
+.profile-container h3 { margin-bottom:1rem; color:#ffd700; text-align:center; }
+.profile-container p { margin:0.5rem 0; }
+.payment-form input, .payment-form select, .payment-form button { width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:10px; border:none; }
+.payment-form button { background:#ffd700; font-weight:bold; }
+
+/* ===== MEDIA ===== */
+@media(max-width:768px){ .hero h1 { font-size:2rem; } .hero p{ font-size:1rem; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <img src="images/logo.png" alt="Logo" class="logo">
+  <nav>
+    <img src="images/profile.png" alt="Profile" class="profile-icon">
+  </nav>
+</header>
+
+<!-- SIGN-IN PAGE -->
+<section class="signin-container">
+  <div class="signin-box">
+    <h2>Sign In</h2>
+    <form id="signinForm">
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Email" required value="toto@gmail.com">
+        <span class="toggle-eye" onclick="toggleEmailVisibility()">👁️</span>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required value="toto123">
+        <span class="toggle-eye" onclick="togglePasswordVisibility()">👁️</span>
+      </div>
+      <button type="submit">Sign In</button>
+    </form>
+  </div>
+</section>
+
+<!-- HERO HEADER -->
+<section class="hero">
+  <h1>Luxury Suite VIP Guest Management System</h1>
+  <p>3 Months (12 Weeks)</p>
+</section>
+
+<!-- PROJECT OBJECTIVE -->
+<section class="objective">
+  Our main goal is to provide <strong>efficient luxury suite bookings</strong>, track VIP guest preferences, offer <strong>personalized services</strong>, and maintain <strong>real-time availability</strong> for high-end hospitality.
+</section>
+
+<!-- TECHNOLOGY STACK -->
+<section class="tech-grid">
+  <div class="tech-card"><strong>Frontend:</strong> React/Angular/Vue</div>
+  <div class="tech-card"><strong>Backend:</strong> Node/Express/Django/Laravel</div>
+  <div class="tech-card"><strong>Database:</strong> PostgreSQL/MongoDB/MySQL</div>
+  <div class="tech-card"><strong>Deployment:</strong> AWS/Firebase/JWT/OAuth2</div>
+</section>
+
+<!-- TEAM COMPOSITION -->
+<section class="team-grid">
+  <div class="team-card"><strong>Project Manager / Data Architect</strong></div>
+  <div class="team-card"><strong>Backend / API Specialist</strong></div>
+  <div class="team-card"><strong>Frontend / UIUX Designer</strong></div>
+  <div class="team-card"><strong>Security / DevOps Engineer</strong></div>
+</section>
+
+<!-- DEVELOPMENT TIMELINE -->
+<section class="timeline">
+  <div class="timeline-item"><h4>Weeks 1-2</h4><p>Research</p></div>
+  <div class="timeline-item"><h4>Weeks 3-5</h4><p>Backend</p></div>
+  <div class="timeline-item"><h4>Weeks 6-8</h4><p>Frontend</p></div>
+  <div class="timeline-item"><h4>Weeks 9-12</h4><p>Deployment</p></div>
+</section>
+
+<!-- EVALUATION METRICS -->
+<section class="metrics-grid">
+  <div class="metric-card">System Performance</div>
+  <div class="metric-card">User Experience</div>
+  <div class="metric-card">Feature Completion</div>
+  <div class="metric-card">Security / Scalability</div>
+</section>
+
+<!-- HOTELS -->
+<section class="hotel-list">
+  <div class="hotel-card">
+    <img src="images/hotel1.jpg" alt="Haven Suites Triplicane">
+    <h3>Haven Suites - Triplicane</h3>
+    <p>₹2,500/night</p>
+  </div>
+  <div class="hotel-card">
+    <img src="images/hotel2.jpg" alt="Haven Suites Koyambedu">
+    <h3>Haven Suites - Koyambedu</h3>
+    <p>₹3,000/night</p>
+  </div>
+  <div class="hotel-card">
+    <img src="images/hotel3.jpg" alt="Haven Suites Tambaram">
+    <h3>Haven Suites - Tambaram</h3>
+    <p>₹2,800/night</p>
+  </div>
+  <div class="hotel-card">
+    <img src="images/hotel1.jpg" alt="Haven Suites Pallavaram">
+    <h3>Haven Suites - Pallavaram</h3>
+    <p>₹3,200/night</p>
+  </div>
+  <div class="hotel-card">
+    <img src="images/hotel2.jpg" alt="Haven Suites Chrompet">
+    <h3>Haven Suites - Chrompet</h3>
+    <p>₹2,900/night</p>
+  </div>
+</section>
+
+<!-- PROFILE & PAYMENT -->
+<section class="profile-container">
+  <h3>User Profile</h3>
+  <p><strong>Name:</strong> Toto</p>
+  <p><strong>Email:</strong> toto@gmail.com</p>
+  <p><strong>Mobile:</strong> +91-1234567890</p>
+  <p><strong>Address:</strong> Chennai, India</p>
+
+  <h3>Payment Details</h3>
+  <form class="payment-form">
+    <input type="text" placeholder="Card Holder Name" required>
+    <input type="text" placeholder="Card Number" required>
+    <input type="month" placeholder="Valid From" required>
+    <input type="month" placeholder="Expiry Date" required>
+    <select required>
+      <option value="">Select Card</option>
+      <option>Mastercard</option>
+      <option>Axis Bank</option>
+      <option>ICICI Bank</option>
+      <option>SBI Card</option>
+      <option>Indian Bank</option>
+      <option>HDFC Bank</option>
+      <option>VISA Card</option>
+    </select>
+    <button type="submit">Pay</button>
+  </form>
+  <div style="display:flex; justify-content:space-between; margin-top:1rem;">
+    <button onclick="alert('Signed Out')">Sign Out</button>
+    <button onclick="alert('Contact us: support@royalhavensuites.com')">Contact Us</button>
+  </div>
+</section>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+// Toggle eye visibility
+function togglePasswordVisibility(){
+  const pwd=document.getElementById('password');
+  pwd.type=pwd.type==='password'?'text':'password';
+}
+function toggleEmailVisibility(){
+  const email=document.getElementById('email');
+  email.type=email.type==='email'?'text':'email';
+}
+
+// Sign-in validation
+document.getElementById('signinForm')?.addEventListener('submit',function(e){
+  e.preventDefault();
+  const email=document.getElementById('email').value;
+  const pwd=document.getElementById('password').value;
+  if(email==='toto@gmail.com' && pwd==='toto123'){
+    alert('Sign-in successful');
+  } else { alert('Invalid credentials'); }
+});
+</script>
+
+</body>
+</html>
